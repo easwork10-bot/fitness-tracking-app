@@ -1,0 +1,9 @@
+/target/
+/out/
+/bin/
+*.class
+.idea/
+*.iml
+/data/
+/Test_*.txt
+*.log

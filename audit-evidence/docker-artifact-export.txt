@@ -1,0 +1,48 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 626B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-11@sha256:8d3b35643e52d707b16a3e9b52698be1b75c2b45beb5d0e37d35e881f0a18ced
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 130B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM docker.io/library/maven:3.9.9-eclipse-temurin-11@sha256:8d3b35643e52d707b16a3e9b52698be1b75c2b45beb5d0e37d35e881f0a18ced
+#5 resolve docker.io/library/maven:3.9.9-eclipse-temurin-11@sha256:8d3b35643e52d707b16a3e9b52698be1b75c2b45beb5d0e37d35e881f0a18ced 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.04kB done
+#4 DONE 0.0s
+
+#6 [build 2/5] WORKDIR /workspace
+#6 CACHED
+
+#7 [build 3/5] COPY pom.xml ./
+#7 CACHED
+
+#8 [build 4/5] COPY src ./src
+#8 CACHED
+
+#9 [build 5/5] RUN mvn -B clean verify
+#9 CACHED
+
+#10 [artifacts 1/2] COPY --from=build /workspace/target/fitness-tracking-app.jar /fitness-tracking-app.jar
+#10 DONE 0.1s
+
+#11 [artifacts 2/2] COPY --from=build /workspace/target/surefire-reports /test-reports
+#11 DONE 0.1s
+
+#12 exporting to client directory
+#12 copying files 45B
+#12 copying files 64.81kB 0.2s done
+#12 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/klxg6d48kn9x7cchs4mjwj7cn

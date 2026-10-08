@@ -1,0 +1,16 @@
+Window visible: true; main panels: 4
+[Synthetic GUI run 2026-01-01]
+300.0 total distance
+10:00:00 startTime
+10:02:00 endTime
+3.0 average speed
+2.0 lowest speed
+4.0 highest speed
+70.0 average cadence
+60.0 lowest cadence
+80.0 highest cadence
+120.0 average pulse
+100.0 lowest pulse
+140.0 highest pulse
+Selected points: 3; reload activities: 1
+PASS: startup, panels, synthetic controller import, selection, save/reload

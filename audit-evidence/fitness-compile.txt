@@ -1,0 +1,114 @@
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\controller\Controller.java:71: warning: [cast] redundant cast to TrackPoint
+			points.add((TrackPoint) tp);
+			           ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\model\Statistics.java:16: warning: [rawtypes] found raw type: ArrayList
+		this.trackPoints = new ArrayList(list);
+		                       ^
+  missing type arguments for generic class ArrayList<E>
+  where E is a type-variable:
+    E extends Object declared in class ArrayList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\model\Statistics.java:16: warning: [unchecked] unchecked call to ArrayList(Collection<? extends E>) as a member of the raw type ArrayList
+		this.trackPoints = new ArrayList(list);
+		                   ^
+  where E is a type-variable:
+    E extends Object declared in class ArrayList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\model\Statistics.java:16: warning: [unchecked] unchecked conversion
+		this.trackPoints = new ArrayList(list);
+		                   ^
+  required: List<TrackPoint>
+  found:    ArrayList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\LogginPanel.java:18: warning: [rawtypes] found raw type: JComboBox
+	private JComboBox username;
+	        ^
+  missing type arguments for generic class JComboBox<E>
+  where E is a type-variable:
+    E extends Object declared in class JComboBox
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\LogginPanel.java:40: warning: [rawtypes] found raw type: JComboBox
+		username = new JComboBox(konton);
+		               ^
+  missing type arguments for generic class JComboBox<E>
+  where E is a type-variable:
+    E extends Object declared in class JComboBox
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\LogginPanel.java:40: warning: [unchecked] unchecked call to JComboBox(E[]) as a member of the raw type JComboBox
+		username = new JComboBox(konton);
+		           ^
+  where E is a type-variable:
+    E extends Object declared in class JComboBox
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\LogginPanel.java:16: warning: [serial] serializable class LogginPanel has no definition of serialVersionUID
+public class LogginPanel extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\MainFrame.java:13: warning: [serial] serializable class MainFrame has no definition of serialVersionUID
+public class MainFrame extends JFrame{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\MainPanel.java:9: warning: [serial] serializable class MainPanel has no definition of serialVersionUID
+public class MainPanel extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:60: warning: [rawtypes] found raw type: Vector
+		activityList.setListData(new Vector(controller.getActivites()));
+		                             ^
+  missing type arguments for generic class Vector<E>
+  where E is a type-variable:
+    E extends Object declared in class Vector
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:60: warning: [unchecked] unchecked call to Vector(Collection<? extends E>) as a member of the raw type Vector
+		activityList.setListData(new Vector(controller.getActivites()));
+		                         ^
+  where E is a type-variable:
+    E extends Object declared in class Vector
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:60: warning: [unchecked] unchecked method invocation: method setListData in class JList is applied to given types
+		activityList.setListData(new Vector(controller.getActivites()));
+		                        ^
+  required: Vector<? extends E>
+  found: Vector
+  where E is a type-variable:
+    E extends Object declared in class JList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:60: warning: [unchecked] unchecked conversion
+		activityList.setListData(new Vector(controller.getActivites()));
+		                         ^
+  required: Vector<? extends E>
+  found:    Vector
+  where E is a type-variable:
+    E extends Object declared in class JList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:116: warning: [rawtypes] found raw type: Vector
+		activityList.setListData(new Vector(controller.getActivites()));
+		                             ^
+  missing type arguments for generic class Vector<E>
+  where E is a type-variable:
+    E extends Object declared in class Vector
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:116: warning: [unchecked] unchecked call to Vector(Collection<? extends E>) as a member of the raw type Vector
+		activityList.setListData(new Vector(controller.getActivites()));
+		                         ^
+  where E is a type-variable:
+    E extends Object declared in class Vector
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:116: warning: [unchecked] unchecked method invocation: method setListData in class JList is applied to given types
+		activityList.setListData(new Vector(controller.getActivites()));
+		                        ^
+  required: Vector<? extends E>
+  found: Vector
+  where E is a type-variable:
+    E extends Object declared in class JList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:116: warning: [unchecked] unchecked conversion
+		activityList.setListData(new Vector(controller.getActivites()));
+		                         ^
+  required: Vector<? extends E>
+  found:    Vector
+  where E is a type-variable:
+    E extends Object declared in class JList
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\UserView.java:23: warning: [serial] serializable class UserView has no definition of serialVersionUID
+public class UserView extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\DataView.java:15: warning: [serial] serializable class DataView has no definition of serialVersionUID
+public class DataView extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\MapView.java:11: warning: [serial] serializable class MapView has no definition of serialVersionUID
+public class MapView extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\mainPanel\GraphView.java:15: warning: [serial] serializable class GraphView has no definition of serialVersionUID
+public class GraphView extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\plot\PlotView.java:16: warning: [serial] serializable class PlotView has no definition of serialVersionUID
+public class PlotView extends JPanel{
+       ^
+C:\Users\Kickfooter\Desktop\Projekts\.recovery-inspection\fitness\Project_runKeeper\src\view\plot\MapPlotView.java:11: warning: [serial] serializable class MapPlotView has no definition of serialVersionUID
+public class MapPlotView extends JPanel {
+       ^
+24 warnings

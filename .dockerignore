@@ -1,0 +1,13 @@
+.git
+.idea
+*.iml
+target
+out
+bin
+data
+Test_*.txt
+*.class
+*.zip
+*.log
+audit-evidence
+tools

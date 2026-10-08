@@ -1,0 +1,65 @@
+[INFO] --- surefire:3.5.2:test (default-test) @ fitness-tracking-app ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dao.CsvImportTest
+[Synthetic run 2026-01-01]
+[Syntetisk l�pning synthetic-���]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.333 s -- in dao.CsvImportTest
+[INFO] Running dao.PersistenceTest
+[First 2026-01-01]
+[First 2026-01-01, Second 2026-01-01]
+[Run 2026-01-01]
+[Run 2026-01-01]
+300.0 total distance
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in dao.PersistenceTest
+[INFO] Running model.ActivityTest
+[Run 2026-01-01]
+[Run 2026-01-01]
+[Run 2026-01-01, Run 2026-01-02]
+[Run 2026-01-01]
+[Run 2026-01-01]
+[Run 2026-01-01, Ride 2026-01-01]
+[Run 2026-01-01]
+[Run 2026-01-01]
+[Run 2026-01-01]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in model.ActivityTest
+[INFO] Running model.StatisticsTest
+10:00:00 startTime
+10:02:00 endTime
+2.0 lowest speed
+4.0 highest speed
+3.0 average speed
+100.0 lowest pulse
+140.0 highest pulse
+120.0 average pulse
+300.0 total distance
+NaN average pulse
+NaN average speed
+NaN average cadence
+120.0 average pulse
+3.0 average speed
+120.0 average pulse
+0.0 total distance
+10:00:00 startTime
+10:00:00 endTime
+100.0 average pulse
+60.0 lowest cadence
+80.0 highest cadence
+70.0 average cadence
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in model.StatisticsTest
+[INFO] Running model.TrackPointTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in model.TrackPointTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.921 s
+[INFO] Finished at: 2026-10-08T21:19:01+02:00
+[INFO] ------------------------------------------------------------------------
