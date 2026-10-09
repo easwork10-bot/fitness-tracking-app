@@ -1,5 +1,7 @@
 # Fitness Tracking App
 
+See [CLEANUP.md](CLEANUP.md) for the subsequent behavior-preserving quality pass and its validation.
+
 ## Overview
 
 A restored university Java desktop application for importing, storing and visualizing outdoor training data. The original project describes data from a St8tus4U fitness watch, but no original sample dataset is available in this repository. This remains an educational Swing/MVC application, not production-ready software.
@@ -138,6 +140,6 @@ Elapsed time is parsed as an integer; other measurements are doubles. Decimal co
 - Empty statistics can return NaN or throw; calculations and chart scales assume suitable input. Constant-coordinate or constant-value data can produce degenerate plot scales. No drawing algorithm was redesigned.
 - Activity date editing is not provided; the activity-renaming button remains unwired. HashMap listing order is unspecified, and duplicate full keys replace earlier activities.
 - Controller's createActivity/createStatics still use its points field rather than their supplied parameter; ordinary CSV import follows that original flow. Current selection is session state, not separately persisted.
-- Original raw/unchecked collection warnings and Swing serialVersionUID warnings remain. Full GUI interaction/pixel verification and real-watch dataset validation remain out of scope.
+- Swing serialVersionUID warnings remain; raw collections and redundant casts were addressed in the subsequent cleanup. Full GUI interaction/pixel verification and real-watch dataset validation remain out of scope.
 
 See [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for provenance, original path occurrences and the precise restoration scope.
