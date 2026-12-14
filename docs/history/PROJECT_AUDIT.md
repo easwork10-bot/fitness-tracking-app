@@ -32,7 +32,7 @@ No tests. Later prioritize ten-column TrackPoint parsing, empty/malformed input,
 Java 8 language/API compatibility verified via --release 8 (lambdas/method references). Java 11 ran the startup probe successfully: one visible window; closed by test harness. This does not verify import/persistence or all GUI interactions. Recommend Java 11 baseline for future reproducibility pass, not yet configured.
 
 ## Problems discovered
-- `src/dao/DAO.java:27` and `:42` use `C:\\Users\\jonas\\OneDrive\\Skrivbord\\projektarbete\\Test_` + username + `.txt` for save/load. These are the only machine-specific absolute paths found in Java sources.
+- `src/dao/DAO.java:27` and `:42` use `<original-data-directory>/Test_` + username + `.txt` for save/load. These are the only machine-specific absolute paths found in Java sources.
 - README authentication claim is overstated: LogginPanel selects among three fixed users, without password checking.
 - README entry point and named classes/data files differ from recovered implementation.
 - CSV Scanner uses platform-default encoding; malformed/empty data not checked; Activity assumes first point exists.
@@ -55,7 +55,7 @@ Recovery result: all 17 Java files copied byte-for-byte into root `src/`; SHA-25
 Confirmed branch codex/productionize; HEAD remains 5205fe0c68d23d1b00d914d7cf78bf35cfea6df0. Original ZIP SHA-256: 7f5b27888bc1ccc87672459ac652272ec0c887a78caa5d04bdaafe6001742a0f. Existing untracked src/audit files are the prior byte-verified recovery, not new application work.
 
 ### Complete original path inventory before fixes
-A search of all 17 Java sources for drive paths, /Users/, /home/, .dat, File/stream/Scanner construction found exactly two machine-specific literals: DAO.java lines 27 and 42, both `C:\\Users\\jonas\\OneDrive\\Skrivbord\\projektarbete\\Test_` + username + `.txt`. No .dat file or separate ActivityManager/TextAnalyzer class exists. JFileChooser returns a user-selected absolute filename in UserView; this is intentional and portable and will remain.
+A search of all 17 Java sources for drive paths, /Users/, /home/, .dat, File/stream/Scanner construction found exactly two machine-specific literals: DAO.java lines 27 and 42, both `<original-data-directory>/Test_` + username + `.txt`. No .dat file or separate ActivityManager/TextAnalyzer class exists. JFileChooser returns a user-selected absolute filename in UserView; this is intentional and portable and will remain.
 
 ### Actual architecture and behavior to characterize
 - User owns the original HashMap, keyed by `activity name + space + first trackpoint date`; Activity registers itself with User. Same name/date replaces; different dates coexist. Selection expects the full displayed key, not bare name.

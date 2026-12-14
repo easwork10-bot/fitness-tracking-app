@@ -56,7 +56,7 @@ NaN average cadence
 [INFO]
 [INFO]
 [INFO] --- jar:3.4.2:jar (default-jar) @ fitness-tracking-app ---
-[INFO] Building jar: C:\Users\Kickfooter\Desktop\Projekts\fitness-tracking-app\target\fitness-tracking-app.jar
+[INFO] Building jar: <project-root>\target\fitness-tracking-app.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------

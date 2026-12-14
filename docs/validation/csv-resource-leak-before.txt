@@ -6,7 +6,7 @@ dao.CsvImportTest.emptyFileKeepsOriginalNoHeaderFailure -- Time elapsed: 0.238 s
 org.junit.platform.commons.JUnitException: Failed to close extension context
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
-Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~1\AppData\Local\Temp\junit-14607362369781108341. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
+Caused by: java.io.IOException: Failed to delete temp directory <temp-root>\junit-14607362369781108341. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
@@ -19,14 +19,14 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
 	... 2 more
-	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-14607362369781108341
+	Suppressed: java.nio.file.DirectoryNotEmptyException: <temp-root>\junit-14607362369781108341
 		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
 		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
 		at java.base/java.nio.file.Files.delete(Files.java:1142)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-	Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-14607362369781108341\synthetic.csv: The process cannot access the file because it is being used by another process.
+	Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-14607362369781108341\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
 		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
@@ -37,7 +37,7 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-		Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-14607362369781108341\synthetic.csv: The process cannot access the file because it is being used by another process.
+		Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-14607362369781108341\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 			... 21 more
 
@@ -45,7 +45,7 @@ dao.CsvImportTest.headerOnlyKeepsOriginalEmptyActivityFailure -- Time elapsed: 0
 org.junit.platform.commons.JUnitException: Failed to close extension context
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
-Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~1\AppData\Local\Temp\junit-8554557457823903113. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
+Caused by: java.io.IOException: Failed to delete temp directory <temp-root>\junit-8554557457823903113. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
@@ -58,14 +58,14 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
 	... 2 more
-	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-8554557457823903113
+	Suppressed: java.nio.file.DirectoryNotEmptyException: <temp-root>\junit-8554557457823903113
 		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
 		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
 		at java.base/java.nio.file.Files.delete(Files.java:1142)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-	Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-8554557457823903113\synthetic.csv: The process cannot access the file because it is being used by another process.
+	Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-8554557457823903113\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
 		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
@@ -76,7 +76,7 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-		Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-8554557457823903113\synthetic.csv: The process cannot access the file because it is being used by another process.
+		Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-8554557457823903113\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 			... 21 more
 
@@ -84,7 +84,7 @@ dao.CsvImportTest.malformedNumericRowDoesNotRegisterActivity -- Time elapsed: 0.
 org.junit.platform.commons.JUnitException: Failed to close extension context
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
-Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~1\AppData\Local\Temp\junit-2536621911294992162. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
+Caused by: java.io.IOException: Failed to delete temp directory <temp-root>\junit-2536621911294992162. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
@@ -97,14 +97,14 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
 	... 2 more
-	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-2536621911294992162
+	Suppressed: java.nio.file.DirectoryNotEmptyException: <temp-root>\junit-2536621911294992162
 		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
 		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
 		at java.base/java.nio.file.Files.delete(Files.java:1142)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-	Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-2536621911294992162\synthetic.csv: The process cannot access the file because it is being used by another process.
+	Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-2536621911294992162\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
 		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
@@ -115,7 +115,7 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-		Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-2536621911294992162\synthetic.csv: The process cannot access the file because it is being used by another process.
+		Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-2536621911294992162\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 			... 21 more
 
@@ -123,7 +123,7 @@ dao.CsvImportTest.incompleteRowKeepsOriginalFailure -- Time elapsed: 0.012 s <<<
 org.junit.platform.commons.JUnitException: Failed to close extension context
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
-Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~1\AppData\Local\Temp\junit-12988036320518485550. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
+Caused by: java.io.IOException: Failed to delete temp directory <temp-root>\junit-12988036320518485550. The following paths could not be deleted (see suppressed exceptions for details): <root>, synthetic.csv
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
 	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
@@ -136,14 +136,14 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
 	... 2 more
-	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-12988036320518485550
+	Suppressed: java.nio.file.DirectoryNotEmptyException: <temp-root>\junit-12988036320518485550
 		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
 		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
 		at java.base/java.nio.file.Files.delete(Files.java:1142)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-	Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-12988036320518485550\synthetic.csv: The process cannot access the file because it is being used by another process.
+	Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-12988036320518485550\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
 		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
@@ -154,6 +154,6 @@ Caused by: java.io.IOException: Failed to delete temp directory C:\Users\KICKFO~
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
 		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
 		... 13 more
-		Suppressed: java.nio.file.FileSystemException: C:\Users\KICKFO~1\AppData\Local\Temp\junit-12988036320518485550\synthetic.csv: The process cannot access the file because it is being used by another process.
+		Suppressed: java.nio.file.FileSystemException: <temp-root>\junit-12988036320518485550\synthetic.csv: The process cannot access the file because it is being used by another process.
 
 			... 21 more
