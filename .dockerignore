@@ -9,5 +9,5 @@ Test_*.txt
 *.class
 *.zip
 *.log
-audit-evidence
+docs
 tools

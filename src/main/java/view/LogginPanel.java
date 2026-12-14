@@ -12,7 +12,7 @@ public class LogginPanel extends JPanel {
     private JComboBox<String> username;
     private JButton button;
     private MainFrame mainFrame;
-    private String[] konton = {"Josephine", "Jonas", "Fabian"};
+    private String[] konton = {"Alex", "Robin", "Sam"};
     private final Controller controller;
 
     public LogginPanel(MainFrame mainFrame, Controller controller) {
@@ -22,8 +22,8 @@ public class LogginPanel extends JPanel {
         header = new JLabel("<html><h1><strong><i>Gizmo2020</i></strong></h1><hr></html>");
         header.setBounds(550, 100, 200, 30);
         add(header);
-        label = new JLabel("Username:");
-        label.setBounds(550, 250, 70, 20);
+        label = new JLabel("Demo profile (synthetic values):");
+        label.setBounds(550, 250, 230, 20);
         add(label);
         username = new JComboBox<>(konton);
         username.setBounds(550, 300, 193, 28);
@@ -40,9 +40,9 @@ public class LogginPanel extends JPanel {
     public void setUser() {
         this.setVisible(false);
         String user = (String) this.username.getSelectedItem();
-        if (user == "Josephine") {
+        if ("Alex".equals(user)) {
             controller.setCurrentUser(user, 27, 65, 178);
-        } else if (user == "Jonas") {
+        } else if ("Robin".equals(user)) {
             controller.setCurrentUser(user, 27, 86, 200);
         } else {
             controller.setCurrentUser(user, 21, 78, 180);

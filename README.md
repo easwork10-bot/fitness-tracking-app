@@ -1,79 +1,66 @@
 # Fitness Tracking App
 
-See [CLEANUP.md](CLEANUP.md) for the subsequent behavior-preserving quality pass and its validation.
-
-## Overview
-
-A restored university Java desktop application for importing, storing and visualizing outdoor training data. The original project describes data from a St8tus4U fitness watch, but no original sample dataset is available in this repository. This remains an educational Swing/MVC application, not production-ready software.
-
-The original `Project (1).zip` is retained unchanged for provenance. Its 17 Java files are now directly accessible in `src/main/java`, with their original package names. Only DAO, Controller and a no-selection guard in PlotView changed during recovery; the model classes and drawing algorithms are preserved.
+A Java Swing desktop application for importing outdoor activity tracks, viewing workout statistics and exploring route and measurement plots. It supports three fixed fictional demo profiles and stores each profile's activities locally. It is an educational desktop application, not an account or cloud fitness service.
 
 ## Features
 
-- Select one of three original preset user profiles (the course-project login screen).
-- Import semicolon-delimited CSV through the original JFileChooser workflow.
-- Name activities, list them and select them; the activity date comes from the first imported point.
-- Display distance, start/end time, heart-rate, speed and cadence statistics.
-- Draw latitude/longitude routes and heart-rate, speed and altitude plots with the original Swing drawing code.
-- Save/load local activities between sessions using Java object serialization.
+- Select a demo profile: Alex, Robin or Sam. Their preset age, weight and maximum-pulse values are synthetic examples.
+- Import a UTF-8, semicolon-separated activity CSV through a file chooser.
+- Name, list and select activities; display distance, time, pulse, speed and cadence statistics.
+- Draw a latitude/longitude route and heart-rate, speed and altitude plots using Swing.
+- Save activities between sessions with local Java object serialization.
 
-The existing activity-renaming button is not wired up. There is no password verification or external authentication service.
+## Technologies and architecture
 
-## Architecture
+Java SE/Swing, Maven and JUnit 5. The code targets Java 8 bytecode; JDK 11 is the verified build/runtime environment. There are no external runtime dependencies or chart/map frameworks.
 
-The recovered implementation uses the following actual classes rather than the different names in the historical README:
+The application follows a small MVC structure:
 
-Layer | Classes and responsibility
---- | ---
-Model | `TrackPoint` measurements; `Activity` named point lists; `User` profile and HashMap of activities; `Statistics` calculations; `DataFetcher` selects a measurement for a plot
-View | `LogginPanel`, `MainFrame`, `MainPanel`, `UserView`, `DataView`, `GraphView`, `MapView`, `PlotView`, `MapPlotView`
-Controller | `Controller` mediates imports, current user/activity, statistics and persistence
-Data access | `DAO` reads CSV and serializes/deserializes the User object graph
-Entry point | `app.MainApp`
+| Layer | Components |
+| --- | --- |
+| Model | `TrackPoint` holds ten imported fields; `Activity` groups points; `User` owns a HashMap of activities; `Statistics` calculates values; `DataFetcher` selects plot measurements. |
+| View | `LogginPanel`, `MainFrame` and panels under `view/mainPanel` and `view/plot` handle profile selection, activity controls, route and plots. |
+| Controller | `Controller` manages the selected user/activity and coordinates imports, statistics and persistence. |
+| Data access | `DAO` reads CSV files and saves/loads the serialized `User` graph. |
 
-There are no separate ActivityManager, TextAnalyzer, Statistik or MapGUI classes in this recovered source. Their described responsibilities are handled by User, DAO/Controller, Statistics and MapView/MapPlotView respectively. No replacement components or external chart/map frameworks were introduced.
+`app.MainApp` starts the window. Import flow: file chooser → `Controller` → `DAO` rows → `TrackPoint` list → `Activity` in the user's HashMap → statistics and drawings. The activity key combines its name and first trackpoint date. Importing another activity with the same full key replaces the earlier one.
 
-## Data flow
+## Project structure
 
-1. UserView's JFileChooser supplies a selected filename and activity name to Controller.setFile.
-2. DAO.scanText reads UTF-8 text, skips the header and supplies rows to Controller.createTrackPoint.
-3. TrackPoint parses each row. Activity keeps the points and registers itself in User's original HashMap.
-4. The map key is **activity name + a space + first point date**. Same name/date replaces the prior activity; different dates coexist. Selection uses this full displayed key, not bare name.
-5. Selecting an activity makes its points available to Statistics, MapPlotView and PlotView through Controller.
-6. DAO saves the User object graph when the main window closes after profile selection; login loads the matching saved file.
+```text
+src/main/java/app/         Entry point
+src/main/java/controller/  UI/domain coordination
+src/main/java/dao/         CSV import and serialized local storage
+src/main/java/model/       Activity, user, points and statistics
+src/main/java/view/        Swing screens, panels and drawings
+src/test/java/             Model, import and persistence tests
+src/test/resources/        Small synthetic CSV fixture
+tools/                    Optional native GUI smoke probe
+docs/                     Historical technical notes and validation logs
+```
 
-CSV parsing was already separate from JFileChooser, so no chooser refactor was necessary.
+## Prerequisites and setup
 
-## Build
+Install JDK 11 and Maven 3.9.9 or compatible versions. A graphical desktop session is needed for Swing. Clone this repository and run the commands below from its root; Maven downloads its pinned build plugins and JUnit dependency on first use.
 
-Verified baseline: JDK 11 (Temurin 11.0.32.1 locally), Maven 3.9.9. Set JAVA_HOME/PATH to a JDK. Maven uses UTF-8 and `--release 8`, retaining the original Java 8 language/API compatibility; class major version 52 was verified. No modern syntax was added. Application dependencies are Java SE only; JUnit 5 is test-only.
-
-From repository root:
+## Build and test
 
 ```sh
-mvn -B test
+mvn -B clean test
 mvn -B package
 ```
 
-Both succeeded. Packaging also runs tests and creates `target/fitness-tracking-app.jar`. Plugin/test dependency versions are pinned; Maven downloads dependencies on first use. An IDE and ZIP extraction are not required.
+The 34 headless tests cover trackpoint parsing, activity keys, statistics, CSV import and temporary-directory persistence. Packaging runs them again and creates `target/fitness-tracking-app.jar`. Both commands passed after this documentation and demo-profile update.
 
-On this recovery workstation, the parent `Enable-RecoveryTools.ps1` selects the locally downloaded JDK/Maven for the current PowerShell session. Other clones use their installed prerequisites.
+An optional Windows GUI probe exercises window/panel startup, synthetic import, selection and temporary save/reload:
 
-## Tests
+```powershell
+New-Item -ItemType Directory -Force target/gui-probe | Out-Null
+javac --release 8 -encoding UTF-8 -cp target/fitness-tracking-app.jar -d target/gui-probe tools/GuiSmokeProbe.java
+java -cp 'target/fitness-tracking-app.jar;target/gui-probe' GuiSmokeProbe src/test/resources/synthetic-trackpoints.csv
+```
 
-**34 headless tests passed natively and in Docker**, with zero failures/errors/skips:
-
-- TrackPointTest (6): all ten field mappings, decimal commas/dots, original incomplete/empty/nonnumeric behavior, unvalidated date strings and extra-column behavior.
-- ActivityTest (7): original HashMap, full selection key, multiple activities, duplicate replacement, different dates, controller selection, empty-list behavior and point-list copying.
-- StatisticsTest (9): hand-computable distance, min/max/mean pulse/speed/cadence, coordinate/altitude arrays, endpoint times, single-point/empty input and repeated calculations.
-- CsvImportTest (6): multirow file import without dialogs, UTF-8 text and existing empty/header-only/malformed input behavior.
-- PersistenceTest (6): temporary-directory save/reload of all fields, overwrite, separate user files, missing-file first login, property-based directory selection and corrupt-file stream closure.
-
-Fixture `src/test/resources/synthetic-trackpoints.csv` has only three fabricated rows. It is **synthetic test data, not a watch export or original university data**. Its hand-computable expectations are documented alongside it. Tests never use real user save files; persistence tests use JUnit temporary directories.
-
-Before stream cleanup, 27 initial characterization cases had four Windows temp-file cleanup errors because malformed imports left CSV files locked. Try-with-resources fixed that leak without changing parsing exceptions. Native GUI testing also reproduced the original no-selection plot exception; the added guard fixes startup without changing selected-activity rendering.
-
-Generated reports: `target/surefire-reports/`. Historical validation evidence: [audit-evidence](audit-evidence/).
+It does not automate every chooser or drawing interaction.
 
 ## Run
 
@@ -81,65 +68,29 @@ Generated reports: `target/surefire-reports/`. Historical validation evidence: [
 java -jar target/fitness-tracking-app.jar
 ```
 
-Verified: the Gizmo2020 window opens and closes normally. A separate native smoke probe initialized the four main panels, imported the synthetic fixture through the same controller entry point used by the chooser, selected it and saved/reloaded it using temporary storage. The chooser/dialog interactions and all visual details were not exhaustively tested.
+Choose a demo profile, import a CSV and select the resulting activity to view its measurements. The app saves the selected profile when the main window closes after profile selection. Native startup and the GUI smoke probe passed after the profile update.
 
-Optional native probe, verified on Windows after packaging:
+## CSV and local data
 
-```powershell
-javac --release 8 -encoding UTF-8 -cp target/fitness-tracking-app.jar -d target/gui-probe tools/GuiSmokeProbe.java
-java -cp 'target/fitness-tracking-app.jar;target/gui-probe' GuiSmokeProbe src/test/resources/synthetic-trackpoints.csv
+The importer skips the first row as a header. Each subsequent row has ten fields in this order:
+
+```text
+date;time;elapsedTime;longitude;latitude;altitude;distance;heartRate;speed;cadence
 ```
 
-This probe uses temporary synthetic state and terminates its own process; it is separate from the headless test suite. Do not interact with its temporary window while it runs.
+`elapsedTime` is an integer; measurement fields are doubles accepting comma or dot decimals. Date and time remain strings. The original example/watch dataset is not included. `src/test/resources/synthetic-trackpoints.csv` has three invented rows for tests and is **not** an original device export. Measurement units beyond the code's displayed values have not been independently established.
 
-### Portable local persistence
-
-Default storage is `data/` relative to the application's working directory. Override it with the JVM property `fitness.data.dir` (place a `-Dfitness.data.dir=...` option before `-jar`). Relative overrides are also resolved against the working directory; use a stable explicit directory if launching from multiple locations.
-
-- Save creates the directory if needed.
-- Filenames remain `Test_<username>.txt` (for example, Test_Josephine.txt). Despite the extension, these contain Java serialized binary objects, not text or CSV.
-- User, Activity and TrackPoint retain their original packages, serialized fields and serialVersionUID 1L. No database or format migration was introduced.
-- To reuse an existing original save, copy it unchanged into the chosen directory. No original saves were supplied, so compatibility evidence is unchanged model definitions plus synthetic round-trip tests, not a real historical-file test.
-- A missing file on first login retains the new in-memory profile without printing a stack trace. Genuine I/O/deserialization errors still print diagnostics.
-- Save data is ignored by Git and excluded from the Docker context. Custom directories should be outside source control.
+Saves default to `data/` relative to the process working directory. To choose another directory, place `-Dfitness.data.dir=/path/to/data` before `-jar`. Files are named `Test_<profile>.txt`; despite the extension they contain Java serialized objects, not text. The demo-name update uses `Test_Alex.txt`, `Test_Robin.txt` and `Test_Sam.txt`. Previously saved files under older profile names remain untouched and are **not automatically migrated or loaded** by the renamed profiles. Keep a backup if you need that older data; do not simply rename a serialized file and assume its embedded profile identity has changed. Saves are intended only as trusted local state, not untrusted input. The default data directory is Git-ignored and excluded from Docker.
 
 ## Docker
-
-Docker is for headless build/test/package. Native Java is the primary Swing workflow; there is no bundled display server, X11 setup, HTTP port or container GUI claim.
 
 ```sh
 docker build -t fitness-tracking-app .
 docker run --rm --network none fitness-tracking-app
 ```
 
-Both succeeded. Construction runs `mvn -B clean verify`; the default image reruns all 34 tests offline. The Maven 3.9.9/Temurin 11 base is pinned by digest, reusing only the verified infrastructure pattern from GPS/Alarm.
+The image compiles, tests and packages the program; the default container command reruns the 34 tests offline. It has no display server. Use native Java for the GUI. Docker build and offline tests passed after this update.
 
-Optional artifact export, also verified:
+## Limitations
 
-```sh
-docker build --target artifacts --output type=local,dest=target/docker .
-```
-
-Exports the executable JAR and test reports. The scratch artifacts stage is an export target, not a GUI runtime. Real save files and original ZIP are excluded from the build context. Synthetic test resources remain available for tests.
-
-## Data requirements
-
-**Original example/training data is not included.** The synthetic test fixture is not representative watch data and does not establish compatibility with every real export.
-
-Expected UTF-8 CSV structure: a header followed by semicolon-separated rows, in this exact order:
-
-`date;time;elapsedTime;longitude;latitude;altitude;distance;heartRate;speed;cadence`
-
-Elapsed time is parsed as an integer; other measurements are doubles. Decimal commas and dots are supported. Date/time remain strings; activity date comes from the first row. The code uses values as supplied; do not infer unverified measurement units from the synthetic fixture. Headerless files lose their first row because the original importer always skips a header.
-
-## Known limitations
-
-- The login screen selects Josephine, Jonas or Fabian with hardcoded profile values; there is no password check or security boundary.
-- Local Java serialization is intended for trusted local state and is not hardened for arbitrary untrusted files. Writes are not atomic, and concurrent application instances are not coordinated.
-- Empty/incomplete/nonnumeric CSVs preserve original exceptions rather than a new validation UX. Some import errors are not handled gracefully by the GUI; chooser cancellation still uses the original error path.
-- Empty statistics can return NaN or throw; calculations and chart scales assume suitable input. Constant-coordinate or constant-value data can produce degenerate plot scales. No drawing algorithm was redesigned.
-- Activity date editing is not provided; the activity-renaming button remains unwired. HashMap listing order is unspecified, and duplicate full keys replace earlier activities.
-- Controller's createActivity/createStatics still use its points field rather than their supplied parameter; ordinary CSV import follows that original flow. Current selection is session state, not separately persisted.
-- Swing serialVersionUID warnings remain; raw collections and redundant casts were addressed in the subsequent cleanup. Full GUI interaction/pixel verification and real-watch dataset validation remain out of scope.
-
-See [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for provenance, original path occurrences and the precise restoration scope.
+The profile selector is not password authentication; preset values are synthetic. Activity rename controls are not connected, and some malformed or empty CSVs are handled with raw exceptions. Empty statistics and constant-value plots can produce edge cases. Saves are not atomic or synchronized across multiple application instances. HashMap listing order is unspecified, and the original plotting code has not had exhaustive visual testing.
